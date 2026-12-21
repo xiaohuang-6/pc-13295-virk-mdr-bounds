@@ -1,0 +1,116 @@
+{
+  "id": "PC-013295",
+  "short_id": "PC-13295",
+  "title": "Quantitative magnitude of the maximum polymer drag-reduction asymptote",
+  "field": "fluid_dynamics",
+  "subfield": "turbulence",
+  "also": ["soft_matter"],
+  "tier": "research_frontier",
+  "claim": "partial_result",
+  "date_checked": "2026-12-21",
+  "overlap_check": {
+    "local_commons_contributions": {
+      "problems_count": 354,
+      "revisions_count": 4,
+      "reviews_count": 1,
+      "activity_count": 14,
+      "exact_pc_13295_matches": 0,
+      "exact_pc_013295_matches": 0,
+      "substring_13295_false_positives": [
+        {"solution": "1971", "problem": "PC-4264", "reason": "cites arXiv:2103.13295"}
+      ]
+    },
+    "github_openrsi_physics_commons": {
+      "pc_13295_total": 0,
+      "pc_013295_total": 0,
+      "substring_13295_total": 1,
+      "substring_13295_false_positives": [
+        {"issue": 3734, "state": "closed", "problem": "PC-4260", "reason": "cites arXiv:2103.13295"}
+      ],
+      "virk_total": 0,
+      "virk_asymptote_total": 0,
+      "related_distinct_issues": [
+        {"issue": 3214, "state": "closed", "problem": "PC-13290"},
+        {"issue": 3223, "state": "closed", "problem": "PC-13294"},
+        {"issue": 2456, "state": "closed", "problem": "PC-4594"},
+        {"issue": 2462, "state": "open", "review_of": 2456}
+      ]
+    }
+  },
+  "primary_sources": [
+    {
+      "id": "arXiv:1912.11524",
+      "venue": "Phys. Fluids 31, 121302 (2019)",
+      "authors": "L. Xi",
+      "inspected_tex": true
+    },
+    {
+      "id": "arXiv:nlin/0505010",
+      "venue": "Phys. Rev. Lett. 95, 194502 (2005)",
+      "authors": "R. Benzi, E. Deangelis, V. S. L'vov, I. Procaccia",
+      "inspected_tex": true
+    },
+    {
+      "id": "arXiv:2503.13168",
+      "doi": "10.1103/gg57-dgxp",
+      "venue": "Phys. Rev. Fluids (2025)",
+      "authors": "F. Serafini, F. Battista, P. Gualtieri, C. M. Casciola",
+      "inspected_tex": true
+    },
+    {
+      "id": "arXiv:2508.15349",
+      "doi": "10.1017/jfm.2025.10611",
+      "venue": "J. Fluid Mech. 1019, A32 (2025)",
+      "authors": "W. J. T. Bos, X. Shao, T. Wu, L. Fang",
+      "inspected_tex": true
+    }
+  ],
+  "proved_results": [
+    {
+      "id": "Theorem 1",
+      "summary": "Domain-repaired uniqueness of f(x)=1/(1-x) on [0,1) in nlin/0505010 Appendix A; universal refutation of the laminarization-edge maximum principle (d(y+S+)/dx|_{x=1/2-}=-4*delta+ < 0 for every positive continuous M(alpha)); factor-of-64 curvature softening upon restoring (Delta/delta+)^3; interval-certified interior turbulent maxima (12.009192..12.009193 simplified, 12.483407..12.483408 unsimplified at delta+=6, kappa_K=0.436)."
+    },
+    {
+      "id": "Theorem 2",
+      "summary": "Exact closed-form channel and pipe bulk velocities, Poiseuille recovery, and peak log-slope A+_max = Re_tau/(sqrt(1+C)+1)^2 for linear effective viscosity (arXiv:2503.13168). Proves scaling dichotomy: fixed C=11 gives C_f=Theta(Re_b^-1) matching Virk pipe U_b+ uniquely at Re_tau in [309.339909, 309.339910] (0.213% from DNS Re_tau=310), while fixed 1/alpha+=11.7 locks the overlap intercept to [-28.777190, -28.777189] (-11.777 wall units from Virk). Audits Eqs. (10)-(13) remainder (-delta/(R*alpha)), mu_0 vs mu_delta notation, and Eq. (13) sign typo."
+    },
+    {
+      "id": "Theorem 3",
+      "summary": "Exact verification of arXiv:2508.15349 Eqs. (13) and (16); exact inversion lambda=2*Gamma/(1+Gamma) shows fitted MDR exponents (0.349+/-0.001, 0.348+/-0.003) imply lambda in [0.513011, 0.519616], exceeding the DNS relaminarization bound lambda>=0.40 by at least 0.113011; strict log-linear convexity with unique minimum at y+* in [83.267442, 83.267443] and crossovers in [15.243137, 15.243138] and [343.883653, 343.883654]."
+    },
+    {
+      "id": "Theorem 4",
+      "summary": "Complete exact theory of the PC-13295 HPC closure (solve.cpp): unconditional Reynolds-stress monotonicity for all alpha_R>=-1, sharp shear-banding threshold c<=8 (dF/ds>=37/40=0.925 on [0.3,0.6]), strict anti-monotonicity of DR_tau in c and monotonicity in Wi, strict spatial decrease ds*/dy+<0, one-sided 2^-24 bisection bias, explicit Wi->inf error bound with limiting slope sqrt(19)/0.41 in [10.63146083, 10.63146084] (-9.1328% vs Virk), and fixed-Wi Re_tau->inf reversion to Newtonian slope 100/41 in [2.43902439, 2.43902440]."
+    },
+    {
+      "id": "HPC Forensic Audit",
+      "summary": "All four raw shards (380,888,361 bytes, 65,536 records, 0 failed, 0 non-finite, lengthMoment==[1]) reproduce byte-exact SHA-256 from verbatim solve.cpp. Exposes identical CRN c-stream across all 8 cases (max_diff=0.0), 1D-manifold collapse, bisection boundary-flip quantization, -1.3233% N=256 discretization error in C_{f,N} at Re_tau=2000 (certified via Krawczyk + branch-cut-safe acb.integral), and 3.210-4.896 pp fixed-Re_tau vs fixed-Re_b drag-reduction overstatement."
+    }
+  ],
+  "raw_hpc_artifacts": {
+    "total_bytes": 380888361,
+    "total_records": 65536,
+    "byte_exact_reproducible_from_solve_cpp": true,
+    "shards": [
+      {"file": "results_0.json", "task": 0, "cases": [0, 1], "bytes": 95248935, "sha256": "33381402c33926967e02b35e93f1103e32e55e356755c7468d9d849c628adaee"},
+      {"file": "results_1.json", "task": 1, "cases": [2, 3], "bytes": 95086755, "sha256": "6efc16b05ddea2322c4fa07c3507c39de5270116a8689d7ae4c5a5e5e45ca2e3"},
+      {"file": "results_2.json", "task": 2, "cases": [4, 5], "bytes": 95284603, "sha256": "86126d4ac982568a10b03a234c42c87f44ba16532c0a87a12b40e2cb6a6c31c3"},
+      {"file": "results_3.json", "task": 3, "cases": [6, 7], "bytes": 95268068, "sha256": "999ea435c5a63210feaa1acb35d45e92269e7a84adb7feb2bdf832f30f9b2f60"}
+    ],
+    "continuation_files": [
+      {"file": "13295.long.json", "bytes": 11696, "sha256": "de7d50962516c6ba64acb95e9d50c61fc8c60d81f925666fae217ff0ccdd2d92"},
+      {"file": "13295.smoke2.json", "bytes": 46552, "sha256": "d68c73e1ca9d2b4a2b80206b28bac5eb01e7a28e12c1661c15d5f3ed6c3e3b30"}
+    ]
+  },
+  "package_files": [
+    {"path": "proof.md", "bytes": 32504, "sha256": "24b1457b0fd872e3972502bddf25b74640078d40b54618bc85ac2a8a2ea120f5"},
+    {"path": "solve.cpp", "bytes": 7125, "sha256": "a1df37426c5b1daf8561c9ed97769072e86971a4162ad982e8331b6dfc6e1776"},
+    {"path": "verify.py", "bytes": 50934, "sha256": "83f1ce6b3c5d5182739d166ba33ba72fb68d5bf961b0f958ed7a22d1c5043c38"},
+    {"path": "verify.sh", "bytes": 194, "sha256": "d6a4cd821258cd20269e2c72d3ff10652201c9370f550887c5539a5e09592693"},
+    {"path": "data/hpc_audit_summary.json.gz", "raw_bytes": 15517, "gz_bytes": 4255, "sha256": "c10c163fd44b7a3a90352d6eb634a69341adcbc31a4af9566dfcb910617aca43"},
+    {"path": "data/hpc_representative_profiles.json.gz", "raw_bytes": 186682, "gz_bytes": 82404, "sha256": "09902a7035fb3eac413abe5f231e9e88107d0877dbca296be95f3832996be7ec"},
+    {"path": "data/hpc_all_65536_scalars.json.gz", "raw_bytes": 2517451, "gz_bytes": 897786, "sha256": "af0ca502f3c0415e7a1398f6d087b2cf6c7bd2f350ff11246094db7b4b0118e3"}
+  ],
+  "tamper_tests": 13,
+  "open_remaining": "Deriving MDR existence, universality, and quantitative velocity/drag magnitude simultaneously from the coupled viscoelastic Navier-Stokes equations without empirical plateau fits remains open."
+}

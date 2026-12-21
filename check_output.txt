@@ -1,0 +1,7 @@
+[PASS] File SHA-256s, byte sizes, and gzip mtime=0 headers
+[PASS] All 65,536 scalar records, 32 profiles, and fresh solve.cpp rep=0 replay
+[PASS] Theorems 1-4 symbolic identities and analytic inequalities
+[PASS] proof.md Table 1 (4 global-max rows), Table 2 (16 continuum rows), Table 3 (10 fixed-Re_b rows), and prose claims
+[PASS] All 13 non-tautological tamper tests rejected: benzi_edge_claim, benzi_unsimplified_too_low, serafini_wrong_C, serafini_shifted_crossover, bos_relam_above_fit, bos_wrong_gamma, solve_cpp_shear_banding_c9, proof_table2_CfN_tamper, proof_table3_DRb_tamper, hpc_shard_sha256_tamper, hpc_scalar_Cf_tamper, privacy_scan_tamper, crlf_raw_byte_tamper
+[PASS] Hygiene (UTF-8, LF, no trailing spaces, no draft markers) and dynamic privacy scan
+ALL CHECKS PASSED: PC-13295 (PC-013295)
