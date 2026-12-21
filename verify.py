@@ -992,6 +992,9 @@ def verify_hygiene_and_privacy(
     for p in sorted(root.rglob("*")):
         if not p.is_file():
             continue
+        rel_parts = p.relative_to(root).parts
+        if ".git" in rel_parts or "__pycache__" in rel_parts:
+            continue
         if p.name == "check_output.txt":
             continue
         rel = str(p.relative_to(root))
