@@ -8,6 +8,8 @@
   "tier": "research_frontier",
   "claim": "partial_result",
   "date_checked": "2026-12-21",
+  "date_revised": "2026-12-22",
+  "revision": 1,
   "overlap_check": {
     "local_commons_contributions": {
       "problems_count": 354,
@@ -45,20 +47,30 @@
       "inspected_tex": true
     },
     {
-      "id": "arXiv:nlin/0505010",
+      "id": "arXiv:nlin/0505010v1",
       "venue": "Phys. Rev. Lett. 95, 194502 (2005)",
       "authors": "R. Benzi, E. Deangelis, V. S. L'vov, I. Procaccia",
       "inspected_tex": true
     },
     {
-      "id": "arXiv:2503.13168",
-      "doi": "10.1103/gg57-dgxp",
-      "venue": "Phys. Rev. Fluids (2025)",
-      "authors": "F. Serafini, F. Battista, P. Gualtieri, C. M. Casciola",
-      "inspected_tex": true
+      "id": "doi:10.5281/zenodo.32182",
+      "url": "https://zenodo.org/records/32182",
+      "venue": "CUHK MPhil thesis (August 2011; deposited October 19, 2015)",
+      "authors": "C. Y. Leung",
+      "title": "The Effects of Polymer Concentration on Turbulent Drag Reduction",
+      "inspected_pdf": true,
+      "inspected_scope": "Extracted text of TOC, List of Figures, Ch. 2 Eq. (2.73), and Ch. 3 pp. 42-56 (Eqs. (3.1)-(3.28), Figs. 3.1-3.11 captions), plus rendered PDF pages for pp. 46, 48, 50, 54, and 55."
     },
     {
-      "id": "arXiv:2508.15349",
+      "id": "arXiv:2503.13168v1",
+      "doi": "10.1103/gg57-dgxp",
+      "venue": "Phys. Rev. Fluids 10, L111301 (2025)",
+      "authors": "F. Serafini, F. Battista, P. Gualtieri, C. M. Casciola",
+      "inspected_tex": true,
+      "audit_applies_to": "arXiv v1 (mdr.tex, posted 2025-03-17; published PRF text not inspected)"
+    },
+    {
+      "id": "arXiv:2508.15349v1",
       "doi": "10.1017/jfm.2025.10611",
       "venue": "J. Fluid Mech. 1019, A32 (2025)",
       "authors": "W. J. T. Bos, X. Shao, T. Wu, L. Fang",
@@ -68,19 +80,19 @@
   "proved_results": [
     {
       "id": "Theorem 1",
-      "summary": "Domain-repaired uniqueness of f(x)=1/(1-x) on [0,1) in nlin/0505010 Appendix A; universal refutation of the laminarization-edge maximum principle (d(y+S+)/dx|_{x=1/2-}=-4*delta+ < 0 for every positive continuous M(alpha)); factor-of-64 curvature softening upon restoring (Delta/delta+)^3; interval-certified interior turbulent maxima (12.009192..12.009193 simplified, 12.483407..12.483408 unsimplified at delta+=6, kappa_K=0.436)."
+      "summary": "Prior art credited to C. Y. Leung (2011, CUHK MPhil thesis; https://zenodo.org/records/32182, doi:10.5281/zenodo.32182, Ch. 3 Eqs. (3.16)-(3.24), pp. 46-50, Figs. 3.1-3.2 and 3.8-3.9) for the negative edge derivative -Delta^2(alpha_0), constant-kappa_c overshoot (alpha_m approx 0.08318 vs 1/12), cubic kappa_c=a^3/(Delta^3*b) restoration, and finite y+/R+ / fixed-concentration analyses. Incremental additions: Appendix A domain repair on [0,1) invoking continuity and f(0)=1; sharp Theorem 1(b) restatement via the one-sided left endpoint derivative -4*delta+ < 0 with explicit counterexamples to interior derivative convergence (oscillating in [-12, +4]) and interior attainment (constant M=4, y+S+<4 on (0,1/2]); explicit factor-of-64 O(eps^2) coefficients; and strictly outward-rounded interval enclosures (12.009192..12.009193 simplified, 12.483407..12.483408 unsimplified at delta+=6, kappa_K=0.436, +4.028% relative to 2*delta+=12)."
     },
     {
       "id": "Theorem 2",
-      "summary": "Exact closed-form channel and pipe bulk velocities, Poiseuille recovery, and peak log-slope A+_max = Re_tau/(sqrt(1+C)+1)^2 for linear effective viscosity (arXiv:2503.13168). Proves scaling dichotomy: fixed C=11 gives C_f=Theta(Re_b^-1) matching Virk pipe U_b+ uniquely at Re_tau in [309.339909, 309.339910] (0.213% from DNS Re_tau=310), while fixed 1/alpha+=11.7 locks the overlap intercept to [-28.777190, -28.777189] (-11.777 wall units from Virk). Audits Eqs. (10)-(13) remainder (-delta/(R*alpha)), mu_0 vs mu_delta notation, and Eq. (13) sign typo."
+      "summary": "Exact closed-form channel and pipe bulk velocities, Poiseuille recovery, and peak log-slope A+_max = Re_tau/(sqrt(1+C)+1)^2 = (1/alpha+)*(1 - 2/(sqrt(1+alpha+*Re_tau)+1)) = 1/alpha+ - 2/(alpha+*sqrt(alpha+*Re_tau)) + O((alpha+)^-2*Re_tau^-1) for linear effective viscosity (arXiv:2503.13168v1). Proves scaling dichotomy: fixed C=11 gives C_f=Theta(Re_b^-1) with strictly convex D(Re_tau) having exactly two positive roots (lower in [23.718575, 23.718576], upper unique on [200,400] at Re_tau* in [309.339909, 309.339910], 0.213% from DNS Re_tau=310), while fixed 1/alpha+=11.7 locks the overlap intercept to [-28.777190, -28.777189] (-11.777 wall units from Virk). Audits Eqs. (10)-(13) remainder (-delta/(R*alpha)), mu_0 vs mu_delta notation, and Eq. (13) sign typo for arXiv v1 specifically."
     },
     {
       "id": "Theorem 3",
-      "summary": "Exact verification of arXiv:2508.15349 Eqs. (13) and (16); exact inversion lambda=2*Gamma/(1+Gamma) shows fitted MDR exponents (0.349+/-0.001, 0.348+/-0.003) imply lambda in [0.513011, 0.519616], exceeding the DNS relaminarization bound lambda>=0.40 by at least 0.113011; strict log-linear convexity with unique minimum at y+* in [83.267442, 83.267443] and crossovers in [15.243137, 15.243138] and [343.883653, 343.883654]."
+      "summary": "Exact verification of arXiv:2508.15349v1 Eqs. (13) and (16); exact inversion lambda=2*Gamma/(1+Gamma) shows pipe-experiment MDR fits (0.349+/-0.001, 0.348+/-0.003) imply lambda in [0.516320, 0.518519] and [0.513011, 0.519616], both above the top (0.50) of the Sec. 2.2 channel-flow DNS scan (R_tau=395, lambda in [0, 0.50] step 0.05, relaminarizing at tested 0.40-0.50) and from a different geometry (pipe vs channel), quantifying gaps of at least 0.116320 (+29.08%) and 0.113011 (+28.25%) relative to the tested onset 0.40; strict log-linear convexity with unique minimum at y+* in [83.267442, 83.267443] and crossovers in [15.243137, 15.243138] and [343.883653, 343.883654]."
     },
     {
       "id": "Theorem 4",
-      "summary": "Complete exact theory of the PC-13295 HPC closure (solve.cpp): unconditional Reynolds-stress monotonicity for all alpha_R>=-1, sharp shear-banding threshold c<=8 (dF/ds>=37/40=0.925 on [0.3,0.6]), strict anti-monotonicity of DR_tau in c and monotonicity in Wi, strict spatial decrease ds*/dy+<0, one-sided 2^-24 bisection bias, explicit Wi->inf error bound with limiting slope sqrt(19)/0.41 in [10.63146083, 10.63146084] (-9.1328% vs Virk), and fixed-Wi Re_tau->inf reversion to Newtonian slope 100/41 in [2.43902439, 2.43902440]."
+      "summary": "Exact theory of the artificial algebraic closure in solve.cpp (fixed coefficient 18, no polymer evolution equation; not a viscoelastic-fluid prediction): unconditional Reynolds-stress monotonicity for all alpha_R>=-1, unique root for c<8 (dF/ds>=37/40=0.925 on [0.3,0.6]; monotonicity loss at l=0 and Wi>0 iff c>8, whereas Wi=0 stays strictly monotone for all c>=0), strict anti-monotonicity of DR_tau in c and monotonicity in Wi, strict spatial decrease ds*/dy+<0, one-sided 2^-24 bisection bias, explicit Wi->inf error bound with limiting slope sqrt(19)/0.41 in [10.63146083, 10.63146084] (-9.1328% vs Virk), and fixed-Wi Re_tau->inf reversion to Newtonian slope 100/41 in [2.43902439, 2.43902440]."
     },
     {
       "id": "HPC Forensic Audit",
@@ -103,9 +115,9 @@
     ]
   },
   "package_files": [
-    {"path": "proof.md", "bytes": 32504, "sha256": "24b1457b0fd872e3972502bddf25b74640078d40b54618bc85ac2a8a2ea120f5"},
+    {"path": "proof.md", "bytes": 44834, "sha256": "ae91cc70d213e14b61a948545a079d96e027952f70e3ee73962d0d3d1ca3ed9e"},
     {"path": "solve.cpp", "bytes": 7125, "sha256": "a1df37426c5b1daf8561c9ed97769072e86971a4162ad982e8331b6dfc6e1776"},
-    {"path": "verify.py", "bytes": 51063, "sha256": "918341896241baeb714e88cb3440faef41819dc22453f329607f375789e73ce5"},
+    {"path": "verify.py", "bytes": 59878, "sha256": "a2fe4d08ed2da88e7040e5fd343b1d10a25dab9061322e832968bcb8bfeb72ab"},
     {"path": "verify.sh", "bytes": 194, "sha256": "d6a4cd821258cd20269e2c72d3ff10652201c9370f550887c5539a5e09592693"},
     {"path": "data/hpc_audit_summary.json.gz", "raw_bytes": 15517, "gz_bytes": 4255, "sha256": "c10c163fd44b7a3a90352d6eb634a69341adcbc31a4af9566dfcb910617aca43"},
     {"path": "data/hpc_representative_profiles.json.gz", "raw_bytes": 186682, "gz_bytes": 82404, "sha256": "09902a7035fb3eac413abe5f231e9e88107d0877dbca296be95f3832996be7ec"},

@@ -21,57 +21,78 @@ and predicting deviations where the local logarithmic slope $A^+(y^+) = y^+ dU^+
   - `"Virk"` and `"Virk asymptote"`: `0` matches.
   - Related distinct polymer-DR problems: `#3214` (closed, `PC-13290`, onset timescale), `#3223` (closed, `PC-13294`, marginal residual envelopes and fixed-$Re_b$ bounds), `#2456` (closed, `PC-4594`, transverse-stress bounds on polymer power), `#2462` (open, review of `#2456`). None overlaps the theorems proved below.
 
-**Primary sources inspected directly from arXiv LaTeX sources:**
+**Primary sources inspected directly:**
 1. L. Xi, *Phys. Fluids* **31**, 121302 (2019), `arXiv:1912.11524` (`Xi_DRrev.tex`): MDR attributes (existence, universality, magnitude), Virk Eq. (`eq:virk`), and $A^+$ Eq. (`eq:Aplus`).
-2. R. Benzi, E. Deangelis, V. S. L'vov, and I. Procaccia, *Phys. Rev. Lett.* **95**, 194502 (2005), `arXiv:nlin/0505010` (`UnivMDR-PRL-submission.tex`): sequential preprint equation numbers Eqs. (1)–(20) and Appendix A Eqs. (A1)–(A7).
-3. F. Serafini, F. Battista, P. Gualtieri, and C. M. Casciola, *Phys. Rev. Fluids* (2025), `doi:10.1103/gg57-dgxp`, `arXiv:2503.13168` (`mdr.tex`): Eqs. (1)–(15).
-4. W. J. T. Bos, X. Shao, T. Wu, and L. Fang, *J. Fluid Mech.* **1019**, A32 (2025), `doi:10.1017/jfm.2025.10611`, `arXiv:2508.15349` (`jfm-Toms.tex`): Eqs. (1)–(27).
+2. R. Benzi, E. Deangelis, V. S. L'vov, and I. Procaccia, *Phys. Rev. Lett.* **95**, 194502 (2005), `arXiv:nlin/0505010v1` (`UnivMDR-PRL-submission.tex`): sequential preprint equation numbers Eqs. (1)–(20) and Appendix A Eqs. (A1)–(A7).
+3. C. Y. Leung, *The Effects of Polymer Concentration on Turbulent Drag Reduction*, MPhil thesis, Department of Physics, The Chinese University of Hong Kong (August 2011; supervisor E. S. C. Ching), Zenodo record `32182`, `https://zenodo.org/records/32182`, `doi:10.5281/zenodo.32182` (deposited October 19, 2015; CC BY 4.0): PDF `Master_Thesis-Chung_Yin_Leung201108.pdf` (`3,917,358` bytes) inspected via extracted text (Table of Contents, List of Figures, Chapter 2 Eq. (2.73), and Chapter 3 pp. 42–56, Eqs. (3.1)–(3.28) and captions of Figs. 3.1–3.11) and visually rendered pages for pp. 46, 48, 50, 54, and 55 (Figs. 3.1, 3.2, 3.8, 3.9, and Eqs. (3.16)–(3.17), (3.21)–(3.24)).
+4. F. Serafini, F. Battista, P. Gualtieri, and C. M. Casciola, *Phys. Rev. Fluids* **10**, L111301 (2025), `doi:10.1103/gg57-dgxp`, `arXiv:2503.13168v1` (`mdr.tex`, posted 2025-03-17): Eqs. (1)–(15). **Version note:** the equation audit below applies specifically to `arXiv:2503.13168v1` (`mdr.tex`, the sole arXiv version as of 2026-12-22); the published *Phys. Rev. Fluids* text was not directly inspected for post-preprint copyedits.
+5. W. J. T. Bos, X. Shao, T. Wu, and L. Fang, *J. Fluid Mech.* **1019**, A32 (2025), `doi:10.1017/jfm.2025.10611`, `arXiv:2508.15349v1` (`jfm-Toms.tex`): Eqs. (1)–(27) and §2.2 DNS scan.
 
-The card's two `settled` entries align exactly with `2503.13168` Eqs. (11)–(13) (and following paragraph) and `2508.15349` §3, Fig. 3, and Eq. (13).
+The card's two `settled` entries align exactly with `2503.13168v1` Eqs. (11)–(13) (and following paragraph) and `2508.15349v1` §3, Fig. 3, and Eq. (13).
 
 ---
 
-## 2. Theorem 1 — Edge-Maximum Refutation and Repaired Scaling Symmetry in `nlin/0505010`
+## 2. Theorem 1 — Domain Repair, Edge-Maximum Refutation, and Certified Enclosures for `nlin/0505010` (with Prior Art by Leung 2011)
 
-In `arXiv:nlin/0505010`, the rescaled channel momentum and energy balances for a linear effective viscosity $\nu^+(y^+) = 1 + \alpha(y^+ - \delta^+)$ are Eqs. (13)–(14) (`pr1`, `pr2`), with $\Delta(\alpha) = \delta^+ f(\alpha \delta^+)$ (Eq. (15), `scaling`). In the outer region $y^+ \gg \delta^+$, the simplified balance Eqs. (17)–(18) (`pr12`, `pr22`) read
+**Prior-art attribution and incremental scope:** Chung Yin Leung (2011), *The Effects of Polymer Concentration on Turbulent Drag Reduction* (CUHK MPhil thesis; `https://zenodo.org/records/32182`, `doi:10.5281/zenodo.32182`, deposited October 2015), Chapter 3 (Eqs. (3.16)–(3.24), pp. 46–50, Figs. 3.1–3.2 and 3.8–3.9; see also Figs. 3.10–3.11, pp. 55–56), already established the core non-coincidence between the $W^+ = 0$ edge and the pointwise maximum of $y^+ S_0^+$ in `nlin/0505010`: specifically, Leung (2011) derives the negative edge derivative $[\partial(y^+ S_0^+)/\partial \alpha]_{W^+=0} = -\Delta^2(\alpha_0)$ for general differentiable $\kappa_c(\alpha)$ (Eq. (3.23), p. 48; equal to $-4(\delta^+)^2$ at $y^+/R^+ = 0$, i.e. $-4\delta^+$ in $x = \alpha\delta^+$), reports the constant-$\kappa_c = 0.436$ overshoot with $\alpha_m \approx 0.08318$ versus $\alpha_0 = 1/12 \approx 0.08333$ (p. 47, Fig. 3.1), restores the cubic factor $\kappa_c = a^3/(\Delta^3 b) = ((1-\alpha\delta^+)/\delta^+)^3(a^3/b)$ (Eq. (3.24), p. 48, Fig. 3.2; cf. Eq. (2.73), p. 36), and analyzes both finite $y^+/R^+$ (denoted $x = y^+/R^+$ in Leung 2011, distinct from our $x = \alpha\delta^+$ below; Eqs. (3.25)–(3.28), Figs. 3.8–3.9) and fixed-concentration ($\tilde\nu$) constraints (Figs. 3.10–3.11).
+
+We do **not** claim priority for those results. The incremental additions of Theorem 1 below are:
+1. the domain-repaired uniqueness proof for `nlin/0505010` Appendix A on $[0, 1)$ avoiding the out-of-domain $\tilde\delta = 0$ substitution and invoking continuity together with $f(0) = 1$ (Theorem 1(a));
+2. precise endpoint-derivative and interior-attainment hypotheses for Theorem 1(b), accompanied by explicit counterexamples showing where interior derivative convergence and interior attainment fail under positive continuity of $M$ alone;
+3. the explicit factor-of-64 $O(\varepsilon^2)$ expansion coefficients comparing constant $M = \kappa_K^{-1}$ with restored $(\Delta/\delta^+)^3\kappa_K^{-1}$ (Theorem 1(c)); and
+4. the outward-rounded `python-flint` interval enclosures and strict-concavity global-maximum certifications in Table 1.
+
+In `arXiv:nlin/0505010v1`, the rescaled channel momentum and energy balances for a linear effective viscosity $\nu^+(y^+) = 1 + \alpha(y^+ - \delta^+)$ are Eqs. (13)–(14) (`pr1`, `pr2`), with $\Delta(\alpha) = \delta^+ f(\alpha \delta^+)$ (Eq. (15), `scaling`). In the outer region $y^+ \gg \delta^+$, the simplified balance Eqs. (17)–(18) (`pr12`, `pr22`) read
 $$\alpha y^+ S^+ + W^+ = 1, \qquad \alpha \Delta^2(\alpha) + M(\alpha)\sqrt{W^+} = y^+ S^+,$$
-where the printed text takes $M(\alpha) = \kappa_K^{-1}$ (omitting the factor $(\Delta/\delta^+)^3$ noted after Eq. (12), `bal2`), while restoring that factor gives $M(\alpha) = (\Delta(\alpha)/\delta^+)^3 \kappa_K^{-1}$.
+where the printed text takes $M(\alpha) = \kappa_K^{-1}$ (omitting the factor $(\Delta/\delta^+)^3$ noted after Eq. (12), `bal2`), while restoring that factor gives $M(\alpha) = (\Delta(\alpha)/\delta^+)^3 \kappa_K^{-1}$ (equivalently $\kappa_c = a^3/(\Delta^3 b)$ in Leung 2011 Eq. (3.24)).
 
 ### Theorem 1(a) — Domain-repaired uniqueness of the scaling function
-Appendix A of `nlin/0505010` derives the functional equation (Eq. (A7))
+Appendix A of `nlin/0505010v1` derives the functional equation (Eq. (A7))
 $$f(\alpha \delta^+) = \frac{1}{g(\tilde\delta)}\, f\!\left(\frac{\alpha \tilde\delta}{g(\tilde\delta)}\right), \qquad g(\tilde\delta) = 1 + \alpha(\tilde\delta - \delta^+), \quad \tilde\delta \ge \delta^+.$$
 Setting $x = \alpha \delta^+ \in [0, 1)$ and $t = \alpha \tilde\delta \ge x$, this reads
 $$f(x) = \frac{1}{1 + t - x}\, f\!\left(\frac{t}{1 + t - x}\right) \qquad \forall\, t \ge x.$$
-The original text invokes the substitution $\tilde\delta = 0$, which violates the stated restriction $\tilde\delta \ge \delta^+$ (Eq. (A2), `gt`). Nevertheless, the conclusion is valid on $[0, 1)$ without leaving the domain: let $u = t/(1 + t - x)$. As $t$ ranges over $[x, \infty)$, $u$ sweeps bijectively over $[x, 1)$, and
+The original text invokes the substitution $\tilde\delta = 0$, which violates the stated restriction $\tilde\delta \ge \delta^+$ (Eq. (A2), `gt`). Nevertheless, the conclusion is valid on $[0, 1)$ without leaving the domain: for any $x \in (0, 1)$ (i.e., $\alpha \in (0, 1/\delta^+)$), as $\tilde\delta$ ranges over $[\delta^+, \infty)$, $t = \alpha \tilde\delta$ sweeps $[x, \infty)$ and $u = t/(1 + t - x)$ sweeps bijectively over $[x, 1)$, with
 $$1 - u = \frac{1 - x}{1 + t - x} \implies \frac{1}{1 + t - x} = \frac{1 - u}{1 - x}.$$
-Multiplying the functional equation by $(1 - x)$ gives $(1 - x)f(x) = (1 - u)f(u)$ for all $0 \le x \le u < 1$. Hence $h(x) = (1 - x)f(x)$ is constant on $[0, 1)$. Using $f(0) = 1$ yields the unique solution $f(x) = (1 - x)^{-1}$, i.e. $\Delta(\alpha) = \delta^+ / (1 - \alpha \delta^+)$ (Eq. (16), `Delta`), for $0 \le \alpha < 1/\delta^+$.
+Multiplying the functional equation by $(1 - x)$ gives $(1 - x)f(x) = (1 - u)f(u)$ for all $0 < x \le u < 1$. Hence $h(x) = (1 - x)f(x)$ is constant on $(0, 1)$. (Note that at $x = 0$, i.e. $\alpha = 0$, $t = \alpha\tilde\delta = 0$ is fixed for all finite $\tilde\delta \ge \delta^+$ and cannot sweep $(0, 1)$.) Assuming continuity of $f$ at $0$ (corresponding to $\Delta(\alpha) \to \delta^+$ as $\alpha \to 0^+$) and invoking the boundary condition $f(0) = 1$ stated immediately after Eq. (15) of `nlin/0505010v1`, we obtain
+$$h(x) = \lim_{s \downarrow 0} (1 - s)f(s) = f(0) = 1 \qquad \forall\, x \in [0, 1),$$
+yielding the unique solution $f(x) = (1 - x)^{-1}$, i.e. $\Delta(\alpha) = \delta^+ / (1 - \alpha \delta^+)$ (Eq. (16), `Delta`), for $0 \le \alpha < 1/\delta^+$.
 
-### Theorem 1(b) — Universal interior-maximum theorem (refutation of the edge-maximum claim)
+### Theorem 1(b) — One-sided edge derivative, overshoot refutation, and counterexamples
 Substituting $\Delta(\alpha) = \delta^+/(1 - \alpha\delta^+)$ and $x = \alpha \delta^+ \in (0, 1)$ into the outer balance yields the quadratic for $q = \sqrt{W^+} \ge 0$:
 $$q^2 + \alpha M(\alpha)\, q + \alpha^2 \Delta^2(\alpha) - 1 = 0.$$
 Since $\alpha^2 \Delta^2(\alpha) = x^2/(1 - x)^2$ increases strictly from $0$ to $1$ on $[0, 1/2]$ and exceeds $1$ on $(1/2, 1)$, a positive-turbulence root $q(\alpha) > 0$ exists iff $0 < x < 1/2$, vanishing at the laminarization edge $\alpha_m = 1/(2\delta^+)$ ($x_m = 1/2$), where
 $$q(\alpha) = -\frac{\alpha M(\alpha)}{2} + \sqrt{\left(\frac{\alpha M(\alpha)}{2}\right)^2 + \frac{1 - 2x}{(1 - x)^2}}, \qquad y^+ S^+(x) = \frac{\delta^+}{x}\bigl(1 - q(x)^2\bigr).$$
-Assume only that $\delta^+ > 0$, $\kappa_K > 0$, and $M$ is positive and continuous on $(0, \alpha_m]$. Writing $\varepsilon = 1/2 - x > 0$, we have
+Assume only that $\delta^+ > 0$, $\kappa_K > 0$, and $M$ is positive and continuous on $(0, \alpha_m]$ (equivalently on $x \in (0, 1/2]$). Writing $\varepsilon = 1/2 - x > 0$, we have
 $$\frac{1 - 2x}{(1 - x)^2} = \frac{2\varepsilon}{(1/2 + \varepsilon)^2} = 8\varepsilon + O(\varepsilon^2),$$
-so rationalizing $q$ gives
-$$q(\tfrac{1}{2} - \varepsilon) = \frac{2\varepsilon/(1/2+\varepsilon)^2}{\alpha M(\alpha)/2 + \sqrt{(\alpha M(\alpha)/2)^2 + 2\varepsilon/(1/2+\varepsilon)^2}} = \frac{8\varepsilon}{\alpha_m M(\alpha_m)} + O(\varepsilon^2).$$
-Consequently $W^+(\tfrac{1}{2} - \varepsilon) = q^2 = O(\varepsilon^2)$ vanishes to **second order** at the edge. Substituting into the exact identity $y^+ S^+(x) = (\delta^+/x)(1 - W^+(x))$ yields
+and since $M(\alpha_m - \varepsilon/\delta^+) \to M(\alpha_m) > 0$ as $\varepsilon \downarrow 0$, rationalizing $q$ gives
+$$q(\tfrac{1}{2} - \varepsilon) = \frac{2\varepsilon/(1/2+\varepsilon)^2}{\alpha M(\alpha)/2 + \sqrt{(\alpha M(\alpha)/2)^2 + 2\varepsilon/(1/2+\varepsilon)^2}} = \frac{8\varepsilon}{\alpha_m M(\alpha_m)}\bigl(1 + o(1)\bigr) = O(\varepsilon).$$
+(Tightening the remainder from $o(\varepsilon)$ to $O(\varepsilon^2)$ requires Lipschitz/differentiability regularity of $M$ at $\alpha_m$.) Consequently $W^+(\tfrac{1}{2} - \varepsilon) = q^2 = O(\varepsilon^2)$ vanishes to **second order** at the edge. Substituting into $y^+ S^+(x) = (\delta^+/x)(1 - W^+(x))$ yields
 $$y^+ S^+(\tfrac{1}{2} - \varepsilon) = \frac{\delta^+}{1/2 - \varepsilon}\bigl(1 - O(\varepsilon^2)\bigr) = 2\delta^+ + 4\delta^+ \varepsilon + O(\varepsilon^2).$$
-Therefore,
-$$\lim_{x \uparrow 1/2} \frac{d}{dx}\bigl(y^+ S^+(x)\bigr) = -4\delta^+ < 0, \qquad \lim_{\alpha \uparrow \alpha_m} \frac{d}{d\alpha}\bigl(y^+ S^+(\alpha)\bigr) = -4(\delta^+)^2 < 0.$$
-Thus $\sup_{\alpha \in (0, \alpha_m)} y^+ S^+(\alpha) > 2\delta^+$ **strictly** for every $\delta^+ > 0$, $\kappa_K > 0$, and positive continuous $M(\alpha)$. The claim after Eq. (19) (`quadsol`) that *"the supremum of $y^+ S^+$ is obtained when $W^+$ vanishes, which happens precisely when $\alpha = 1/\Delta(\alpha)$"* is false even for the simplified equation $M = \kappa_K^{-1}$. The supremum is always attained at an interior turbulent state $\alpha_* \in (0, \alpha_m)$ with $W^+(\alpha_*) > 0$.
+Therefore the **one-sided left endpoint derivative** exists unconditionally and is strictly negative:
+$$\left.\frac{d_-}{dx}\bigl(y^+ S^+(x)\bigr)\right|_{x = 1/2} = \lim_{x \uparrow 1/2} \frac{y^+ S^+(x) - 2\delta^+}{x - 1/2} = -4\delta^+ < 0, \qquad \left.\frac{d_-}{d\alpha}\bigl(y^+ S^+(\alpha)\bigr)\right|_{\alpha = \alpha_m} = -4(\delta^+)^2 < 0.$$
+This matches Leung (2011) Eq. (3.23) ($[\partial(y^+ S_0^+)/\partial\alpha]_{W^+=0} = -\Delta^2(\alpha_0) = -4(\delta^+)^2$ at $y^+/R^+ = 0$) without needing differentiability of $M$, and it already suffices for a local overshoot: $\sup_{\alpha \in (0, \alpha_m)} y^+ S^+(\alpha) > 2\delta^+$ **strictly** for every $\delta^+ > 0$, $\kappa_K > 0$, and positive continuous $M(\alpha)$ on $(0, \alpha_m]$. Hence the claim after Eq. (19) (`quadsol`) of `nlin/0505010v1` that *"the supremum of $y^+ S^+$ is obtained when $W^+$ vanishes, which happens precisely when $\alpha = 1/\Delta(\alpha)$"* is false even for constant $M = \kappa_K^{-1}$.
+
+**Sharpness remarks (two stronger statements fail under positive continuity alone):**
+1. *Interior derivative convergence requires regularity on $M$:* If $M$ is $C^1$ on $(0, \alpha_m]$ (or differentiable on a left neighborhood of $\alpha_m$ with $\varepsilon M'(\alpha_m - \varepsilon/\delta^+) \to 0$ as $\varepsilon \downarrow 0$; indeed $\varepsilon^2 M' \to 0$ suffices, and both $M = \kappa_K^{-1}$ and $M = (1-x)^{-3}\kappa_K^{-1}$ are smooth on $(0, 1/2]$), then $q(x)\,dq/dx \to 0$ and $\lim_{x \uparrow 1/2} d(y^+ S^+)/dx = -4\delta^+$ holds as in Leung (2011) Eq. (3.22). Under positive continuity alone it fails: take $\delta^+ = 1$, $\varepsilon = \tfrac{1}{2} - x \in (0, \tfrac{1}{2})$, $q(x) = \varepsilon\bigl(1 + \varepsilon\sin(\varepsilon^{-2})\bigr)$, and
+   $$M(x) = \frac{(1 - 2x)/(1 - x)^2 - q(x)^2}{x\, q(x)} \quad \text{on } (0, \tfrac{1}{2}), \qquad M(\tfrac{1}{2}) = 16.$$
+   For all $\varepsilon \in (0, \tfrac{1}{2})$, $0 < q < \tfrac{3}{2}\varepsilon$, so $q^2 < \tfrac{9}{4}\varepsilon^2 < \tfrac{9}{8}\varepsilon < 2\varepsilon < 2\varepsilon/(\tfrac{1}{2}+\varepsilon)^2 = (1-2x)/(1-x)^2$; hence $M > 0$ on $(0, \tfrac{1}{2}]$, $M$ is continuous on $(0, \tfrac{1}{2}]$ (with $\lim_{x \uparrow 1/2} M(x) = 8/(1/2) = 16$), and $q$ solves the exact quadratic with one-sided left derivative $-4$ at $x = 1/2$. Yet
+   $$\frac{d(y^+ S^+)}{dx} = \frac{2q\,dq/d\varepsilon}{1/2 - \varepsilon} - \frac{1 - q^2}{(1/2 - \varepsilon)^2} = -4 - 8\cos(\varepsilon^{-2}) + O(\varepsilon)$$
+   has subsequential limits spanning $[-12, +4]$ as $x \uparrow \tfrac{1}{2}$ (e.g., $-12$ along $\varepsilon_n = (2\pi n)^{-1/2}$ and $+4$ along $\varepsilon_n = ((2n+1)\pi)^{-1/2}$).
+2. *Interior attainment requires dominating the $x \to 0^+$ endpoint:* Since $y^+ S^+$ is continuous on $(0, \alpha_m]$ and exceeds $2\delta^+$ near $\alpha_m$, the supremum is attained at an interior turbulent state $\alpha_* \in (0, \alpha_m)$ with $W^+(\alpha_*) > 0$ **provided** $\sup_{\alpha \in (0, \alpha_m)} y^+ S^+(\alpha) > \limsup_{x \downarrow 0} y^+ S^+(x)$. For constant $M = \kappa_K^{-1}$, $\lim_{x \downarrow 0} y^+ S^+(x) = \kappa_K^{-1}$, so interior attainment holds whenever $\kappa_K^{-1} \le 2\delta^+$ (including all Table 1 cases, where $\kappa_K^{-1} = 1/0.436 \approx 2.294 < 2\delta^+$). Conversely, interior attainment fails even for constant $M$: for $\delta^+ = 1$ and $M = 4$ ($\kappa_K = 1/4$), we have $y^+ S^+(x) = (1 - q^2)/x \le 1/x \le 4$ for $x \in [\tfrac{1}{4}, \tfrac{1}{2}]$ (strictly $< 4$ since $q > 0$ on $(0, \tfrac{1}{2})$ and $y^+ S^+(\tfrac{1}{2}) = 2 < 4$), while for $x \in (0, \tfrac{1}{4})$ evaluating the quadratic $Q(q) = q^2 + 4xq + x^2/(1-x)^2 - 1$ at $q_0 = \sqrt{1 - 4x}$ yields
+   $$Q(q_0) = x\!\left[-4\bigl(1 - \sqrt{1 - 4x}\bigr) + \frac{x}{(1 - x)^2}\right] < x^2\!\left[-8 + \frac{1}{(1 - x)^2}\right] < 0$$
+   (using $1 - \sqrt{1 - 4x} = 4x/(1 + \sqrt{1 - 4x}) > 2x$ and $(1 - x)^{-2} < 16/9 < 8$), so $q(x) > \sqrt{1 - 4x}$ and hence $y^+ S^+(x) < 4$ on all of $(0, \tfrac{1}{2}]$. Meanwhile $\lim_{x \downarrow 0} y^+ S^+(x) = 4$, so $\sup_{(0, 1/2]} y^+ S^+ = 4 > 2\delta^+ = 2$ is **not** attained on $(0, \tfrac{1}{2}]$.
 
 ### Theorem 1(c) — Factor-of-64 curvature softening and certified global maxima
 Expanding to $O(\varepsilon^2)$ gives:
 - **Simplified** ($M = \kappa_K^{-1}$):
   $$y^+ S^+(\tfrac{1}{2} - \varepsilon) = 2\delta^+\Bigl[1 + 2\varepsilon + \bigl(4 - 256(\delta^+)^2 \kappa_K^2\bigr)\varepsilon^2\Bigr] + O(\varepsilon^3).$$
-- **Unsimplified** ($M = (1 - x)^{-3}\kappa_K^{-1}$, restoring $(\Delta/\delta^+)^3$):
+- **Unsimplified** ($M = (1 - x)^{-3}\kappa_K^{-1}$, restoring $(\Delta/\delta^+)^3$ as in Leung 2011 Eq. (3.24)):
   $$y^+ S^+(\tfrac{1}{2} - \varepsilon) = 2\delta^+\Bigl[1 + 2\varepsilon + 4\bigl(1 - (\delta^+)^2 \kappa_K^2\bigr)\varepsilon^2\Bigr] + O(\varepsilon^3).$$
-Restoring $(\Delta/\delta^+)^3$ multiplies $M(\alpha_m)$ by $2^3 = 8$, which divides the stabilizing $\kappa_K^2$ term by $8^2 = 64$. Thus the assertion after Eq. (12) (`bal2`) that omitting $(\Delta/\delta^+)^3$ leaves the final conclusions unchanged fails quantitatively.
+Restoring $(\Delta/\delta^+)^3$ multiplies $M(\alpha_m)$ by $2^3 = 8$, which divides the stabilizing $\kappa_K^2$ term by $8^2 = 64$. Thus the assertion after Eq. (12) (`bal2`) of `nlin/0505010v1` that omitting $(\Delta/\delta^+)^3$ leaves the final conclusions unchanged fails quantitatively.
 
-Interval-certified global maxima (outward-rounded enclosures verified in `verify.py` via derivative sign change plus global domain cover on $(0, 1/2)$):
+Interval-certified global maxima (outward-rounded enclosures verified in `verify.py` via derivative sign change, strict concavity $d^2(y^+ S^+)/dx^2 < 0$, and global domain cover on $(0, 1/2]$; at $(\delta^+, \kappa_K) = (6, 0.436)$ simplified, $\alpha_* = x_*/6 \in [0.0831838, 0.0831840]$, confirming Leung 2011's $\alpha_m \approx 0.08318$ vs $1/12 \approx 0.08333$):
 
-| $\delta^+$ | $\kappa_K$ | Model | $x_* = \alpha_* \delta^+$ | $\max y^+ S^+$ | Overshoot above $2\delta^+$ | $W^+(\alpha_*)$ |
+| $\delta^+$ | $\kappa_K$ | Model | $x_* = \alpha_* \delta^+$ | $\max y^+ S^+$ | Overshoot above $2\delta^+$ (% of $2\delta^+$) | $W^+(\alpha_*)$ |
 |---:|---:|---|---|---|---:|---:|
 | $6$ | $0.436$ | Simplified ($M = \kappa_K^{-1}$) | $[0.499103, 0.499104]$ | $[12.009192, 12.009193]$ | $\ge 0.009192$ ($+0.077\%$) | $[0.001028, 0.001029]$ |
 | $6$ | $0.436$ | Unsimplified ($(\Delta/\delta^+)^3\kappa_K^{-1}$) | $[0.459652, 0.459653]$ | $[12.483407, 12.483408]$ | $\ge 0.483407$ ($+4.028\%$) | $[0.043661, 0.043662]$ |
@@ -80,9 +101,9 @@ Interval-certified global maxima (outward-rounded enclosures verified in `verify
 
 ---
 
-## 3. Theorem 2 — Exact Scaling Dichotomy and Remainder Audit for Linear Effective Viscosity (`arXiv:2503.13168`)
+## 3. Theorem 2 — Exact Scaling Dichotomy and Remainder Audit for Linear Effective Viscosity (`arXiv:2503.13168v1`)
 
-In `arXiv:2503.13168`, setting Reynolds shear stress to zero and taking $\mu_p/\mu_0 = \alpha y$ gives $(1 + \alpha^+ y^+) dU^+/dy^+ = 1 - y^+/Re_\tau$ in both channel (half-height $R$) and pipe (radius $R$), with $\alpha^+ = \alpha \nu_0/u_\tau$, $Re_\tau = R u_\tau/\nu_0$, and $C := \alpha R = \alpha^+ Re_\tau > 0$. Integrating from $y^+ = 0$ with $U^+(0) = 0$ recovers Eq. (7) (`eq:mdr`):
+In `arXiv:2503.13168v1`, setting Reynolds shear stress to zero and taking $\mu_p/\mu_0 = \alpha y$ gives $(1 + \alpha^+ y^+) dU^+/dy^+ = 1 - y^+/Re_\tau$ in both channel (half-height $R$) and pipe (radius $R$), with $\alpha^+ = \alpha \nu_0/u_\tau$, $Re_\tau = R u_\tau/\nu_0$, and $C := \alpha R = \alpha^+ Re_\tau > 0$. Integrating from $y^+ = 0$ with $U^+(0) = 0$ recovers Eq. (7) (`eq:mdr`):
 $$U^+(y^+) = \frac{1}{\alpha^+}\left[\frac{1 + C}{C}\ln(1 + \alpha^+ y^+) - \frac{y^+}{Re_\tau}\right].$$
 
 ### Theorem 2(a) — Exact bulk velocities, laminar limits, and peak logarithmic slope
@@ -95,20 +116,23 @@ Both recover exact Poiseuille flow as $C \to 0^+$: $U_{b,\text{ch}}^+ \to Re_\ta
 3. **Peak log-slope indicator:** Writing $t = y^+/R \in [0, 1]$, we have $A^+(t) = Re_\tau\, t(1 - t)/(1 + Ct)$. Setting $dA^+/dt = 0$ gives $1 - 2t - Ct^2 = 0$, whose unique positive root in $(0, 1)$ is
    $$t_* = \frac{\sqrt{1 + C} - 1}{C} = \frac{1}{\sqrt{1 + C} + 1},$$
    with exact maximum
-   $$A^+_{\max} = \frac{Re_\tau}{(\sqrt{1 + C} + 1)^2} = \frac{1}{\alpha^+}\left(1 - \frac{1}{\sqrt{1 + \alpha^+ Re_\tau}}\right)^2.$$
+   $$A^+_{\max} = \frac{Re_\tau}{(\sqrt{1 + C} + 1)^2} = \frac{1}{\alpha^+}\frac{\sqrt{1 + C} - 1}{\sqrt{1 + C} + 1} = \frac{1}{\alpha^+}\left(1 - \frac{2}{\sqrt{1 + \alpha^+ Re_\tau} + 1}\right).$$
 
 ### Theorem 2(b) — Scaling dichotomy and the $Re_\tau = 310$ coincidence
 1. **Fixed outer slope $C = \alpha R > 0$** (the empirical DNS fit $\mu_p/\mu_0 \simeq 11 y/R$, i.e. $C = 11$): $U_b^+/Re_\tau = \phi(C)$ is a strictly positive constant independent of $Re_\tau$. Hence $C_f = 2/(U_b^+)^2 = 2/(\phi(C)^2 Re_\tau^2) = \Theta(Re_b^{-1})$ (laminar-like Reynolds scaling, with $Re_b = 2 Re_\tau U_b^+$), and $A^+_{\max} = \Theta(Re_\tau) \to \infty$. For comparison, Virk's profile $11.7\ln y^+ - 17$ integrates to
    $$U_{b,\text{ch},V}^+ = \frac{117}{10}\ln Re_\tau - \frac{287}{10}, \qquad U_{b,\text{pipe},V}^+ = \frac{117}{10}\ln Re_\tau - \frac{691}{20},$$
    giving $f^{-1/2} = U_b^+/\sqrt{2} = \frac{117}{10\sqrt{2}}\ln(10)\log_{10}(Re_b f^{1/2}) + B_f$ with slope in $[19.04963034, 19.04963035]$ and constant in $[-33.03230450, -33.03230449]$ for pipe ($Re_b = 2R U_b/\nu = 2\sqrt{2} Re_\tau f^{-1/2}$, vs empirical $-32.4$) and $[-34.63023997, -34.63023996]$ for channel ($D_h = 4h$, $Re_b = 4\sqrt{2} Re_\tau f^{-1/2}$).
-   For $C = 11$, $U_{b,\text{pipe}}^+(Re_\tau; 11) - U_{b,\text{pipe},V}^+(Re_\tau)$ vanishes uniquely on $[200, 400]$ at
+   For $C = 11$, $D(Re_\tau) := U_{b,\text{pipe}}^+(Re_\tau; 11) - U_{b,\text{pipe},V}^+(Re_\tau)$ is strictly convex on $(0, \infty)$ ($D''(Re_\tau) = 11.7/Re_\tau^2 > 0$) with unique global minimum at $Re_\tau = 11.7/\phi(11) \in [111.215370, 111.215371]$ ($D_{\min} \in [-8.874183, -8.874182] < 0$), so $D$ has exactly two positive roots: a lower root in $[23.718575, 23.718576]$ (outside the turbulent regime) and an upper root, unique on $[200, 400]$ (indeed on $[112, \infty)$), at
    $$Re_\tau^* \in [309.339909, 309.339910],$$
-   within $0.7$ wall units ($0.213\%$) of the DNS friction Reynolds number $Re_\tau = 310$ reported in `arXiv:2503.13168`. Away from $Re_\tau \approx 310$, the ratio $C_{f,\text{pipe}}(C=11)/C_{f,\text{pipe},V}$ drops rapidly: $0.9973$ at $Re_\tau = 310$, $0.4075$ at $Re_\tau = 600$, $0.1935$ at $Re_\tau = 1000$, $0.0668$ at $Re_\tau = 2000$, and $0.0048$ at $Re_\tau = 10000$.
-2. **Fixed inner slope $\alpha^+ > 0$:** For all finite $Re_\tau$, $A^+_{\max} < 1/\alpha^+$ strictly and approaches $1/\alpha^+$ from below as $1/\alpha^+ - 2/\sqrt{\alpha^+ Re_\tau} + O(Re_\tau^{-1})$. Moreover, in the overlap regime $1 \ll \alpha^+ y^+ \ll C$,
+   within $0.7$ wall units ($0.213\%$) of the DNS friction Reynolds number $Re_\tau = 310$ reported in `arXiv:2503.13168v1`. Away from $Re_\tau \approx 310$, the ratio $C_{f,\text{pipe}}(C=11)/C_{f,\text{pipe},V}$ drops rapidly: $0.9973$ at $Re_\tau = 310$, $0.4075$ at $Re_\tau = 600$, $0.1935$ at $Re_\tau = 1000$, $0.0668$ at $Re_\tau = 2000$, and $0.0048$ at $Re_\tau = 10000$.
+2. **Fixed inner slope $\alpha^+ > 0$:** For all finite $Re_\tau$, $A^+_{\max} < 1/\alpha^+$ strictly and approaches $1/\alpha^+$ from below as
+   $$A^+_{\max} = \frac{1}{\alpha^+} - \frac{2}{\alpha^+\sqrt{\alpha^+ Re_\tau}} + O\!\left(\frac{1}{(\alpha^+)^2 Re_\tau}\right).$$
+   Moreover, in the overlap regime $1 \ll \alpha^+ y^+ \ll C$,
    $$U^+(y^+) = \frac{1}{\alpha^+}\ln y^+ + \frac{1}{\alpha^+}\ln \alpha^+ + o(1).$$
    Matching Virk's slope $1/\alpha^+ = 11.7$ locks the intercept to $(11.7)\ln(1/11.7) \in [-28.777190, -28.777189]$, missing Virk's $-17$ by $[-11.777190, -11.777189]$ wall units (and giving pipe bulk intercept in $[-50.227190, -50.227189]$ vs Virk's $-34.55$).
 
-### Audit of Eqs. (10)–(13) in `arXiv:2503.13168`
+### Audit of Eqs. (10)–(13) in `arXiv:2503.13168v1` (arXiv v1 preprint)
+This audit applies specifically to `arXiv:2503.13168v1` (`mdr.tex`, posted 2025-03-17, the sole arXiv version as of 2026-12-22); the published *Phys. Rev. Fluids* **10**, L111301 (2025) text (`doi:10.1103/gg57-dgxp`) was not directly inspected for post-preprint corrections.
 - Integrating $(1 - s/R)/(1 + \alpha s)$ from $s = \delta$ to $y$ gives
   $$\frac{1}{\alpha}\left[\frac{1 + \alpha R}{\alpha R}\ln\frac{1 + \alpha y}{1 + \alpha \delta} - \frac{y - \delta}{R}\right].$$
   Eqs. (10) (`eq:mdrvd`) and (11) (`eq:mdrv`) write $-y/R$ rather than $-(y - \delta)/R$, introducing the constant offset $-\delta/(R\alpha)$ inside the braces.
@@ -118,9 +142,9 @@ Both recover exact Poiseuille flow as $C \to 0^+$: $U_{b,\text{ch}}^+ \to Re_\ta
 
 ---
 
-## 4. Theorem 3 — Relaminarization Gap and Power-Law Divergence in `arXiv:2508.15349`
+## 4. Theorem 3 — Relaminarization-Onset Gap and Power-Law Divergence in `arXiv:2508.15349v1`
 
-In `arXiv:2508.15349`, vortex stretching is scaled by $(1 - \lambda)$ in Eq. (1) (`eq:nslam`), yielding the mixing-length power law (Eqs. (6)–(7), `eq:lambdalaw`)
+In `arXiv:2508.15349v1`, vortex stretching is scaled by $(1 - \lambda)$ in Eq. (1) (`eq:nslam`), yielding the mixing-length power law (Eqs. (6)–(7), `eq:lambdalaw`)
 $$U_B^+(y^+) = \frac{(y^+)^\Gamma - 1}{\kappa \Gamma} + U_0^+, \qquad \Gamma = \frac{\lambda}{2 - \lambda} \iff \lambda = \frac{2\Gamma}{1 + \Gamma},$$
 with $\kappa = 0.4$, exact pipe friction integral (Eq. (13), `eq:VirkGamma`)
 $$f^{-1/2} = \frac{2\bigl([R_b f^{1/2}/\sqrt{8}]^\Gamma - 1\bigr)/\Gamma - (\Gamma + 3)}{\sqrt{2}\,\kappa(\Gamma + 1)(\Gamma + 2)} + \frac{U_0^+}{\sqrt{2}},$$
@@ -128,12 +152,12 @@ and exact channel bulk velocity (Eq. (16))
 $$U_{b,\text{ch}}^+ = \frac{1}{\kappa(\Gamma + 1)}\left[\frac{R_\tau^\Gamma - 1}{\Gamma} - 1\right] + U_0^+.$$
 Both integral formulas verify identically in symbolic algebra. (Note: line 291 writes $4\log(x) - 0.4$ and $19\log(x) - 32.4$, meaning base-10 logarithm $\log_{10}$.)
 
-### Theorem 3(a) — Relaminarization gap between DNS and MDR fits
-Channel DNS of Eq. (1) at $R_\tau = 395$ sustains turbulence for $\lambda \le 0.35$ ($\Gamma \le 7/33 \in [0.212121, 0.212122]$) and relaminarizes for all tested $\lambda \ge 0.40$ ($\Gamma \ge 1/4$). By contrast, the experimental MDR fits give:
-- Profile fit ($\Gamma = 0.349 \pm 0.001$): $\lambda \in [0.516320, 0.518519]$, exceeding $\lambda = 0.40$ by at least $0.116320$ ($+29.08\%$).
-- Friction-factor fit ($\Gamma = 0.348 \pm 0.003$): $\lambda \in [0.513011, 0.519616]$, exceeding $\lambda = 0.40$ by at least $0.113011$ ($+28.25\%$).
+### Theorem 3(a) — Gap between tested channel-DNS relaminarization onset and pipe-flow MDR fits
+In `arXiv:2508.15349v1` §2.2, plane channel-flow DNS of Eq. (1) at constant mass flow rate and $R_\tau = 395$ scans $\lambda \in [0, 0.50]$ in steps of $\delta\lambda = 0.05$: steady turbulent states are observed for $\lambda \le 0.35$ ($\Gamma \le 7/33 \in [0.212121, 0.212122]$), and relaminarization occurs for the tested values $\lambda \in \{0.40, 0.45, 0.50\}$ (tested onset $\lambda = 0.40$, $\Gamma = 1/4$). By contrast, the experimental MDR fits in §3.2 come from **pipe-flow** measurements (a different geometry from the channel DNS) and map via $\lambda = 2\Gamma/(1+\Gamma)$ to:
+- Profile fit (Owolabi et al., $\Gamma = 0.349 \pm 0.001$): $\lambda \in [0.516320, 0.518519]$ — at least $0.116320$ ($+29.08\%$) above the tested channel-DNS onset $\lambda = 0.40$, and at least $0.016320$ above the highest tested value $\lambda = 0.50$.
+- Friction-factor fit (Virk compilation, $\Gamma = 0.348 \pm 0.003$): $\lambda \in [0.513011, 0.519616]$ — at least $0.113011$ ($+28.25\%$) above the tested channel-DNS onset $\lambda = 0.40$, and at least $0.013011$ above $\lambda = 0.50$.
 
-Thus the fitted MDR exponent lies strictly inside the DNS-relaminarized regime without an elastic re-injection mechanism, as qualitatively acknowledged in §4 of `arXiv:2508.15349` (though the implied value $\lambda \approx 0.517$ is not explicitly computed there).
+Because both pipe-experiment intervals lie strictly above $0.50$ and come from a different geometry (pipe vs channel), this result does not place them inside a DNS-demonstrated relaminarized regime; rather, it quantifies a gap of at least $0.113011$ ($+28.25\%$) above the tested channel-DNS relaminarization onset $\lambda = 0.40$ at $R_\tau = 395$ (while $\lambda > 0.50$, pipe flow, and higher $R_\tau$ remain untested in `arXiv:2508.15349v1` §2.2), complementing the qualitative discussion in §4 of elastic re-injection (where the implied value $\lambda \approx 0.517$ is not explicitly computed).
 
 ### Theorem 3(b) — Log-linear convexity and asymptotic divergence from Virk
 Let $D(y^+) = U_B^+(y^+) - U_V^+(y^+)$ for any $\Gamma > 0, \kappa > 0$. Setting $\xi = \ln y^+$,
@@ -145,7 +169,9 @@ so $D$ is strictly convex in $\ln y^+$ with unique global minimum at $y^+_* = (1
 
 ---
 
-## 5. Theorem 4 — Complete Exact Analytical Theory of the `PC-13295` HPC Closure (`solve.cpp`)
+## 5. Theorem 4 — Exact Analytical Theory of the Artificial `solve.cpp` Benchmark Closure
+
+**Scope distinction (artificial closure, not a viscoelastic-fluid prediction):** `solve.cpp` implements an **artificial algebraic closure** with a hardcoded Reynolds-stress suppression coefficient $\alpha_R = 18$, an ad hoc shear-thinning viscosity multiplier $c$, and **no polymer conformation or evolution equation** (no elastic feedback or coupled viscoelastic PDE). Theorem 4 and §6 therefore characterize **only that synthetic benchmark closure and the `PC-13295` HPC campaign data generated by it** — they are **not** physical predictions for real viscoelastic fluids. Their contribution to the open question is diagnostic: they prove that the `PC-13295` HPC campaign outputs cannot serve as evidence for Virk's MDR asymptote.
 
 In `solve.cpp` (function `polymer()`), for `pc == 13295` we have `cut = false`, so `lengthMoment` is identically $1$. At friction Reynolds number $Re_\tau \in \{600, 2000\}$, Weissenberg number $Wi = 12 \cdot 2^a$ ($a \in \{0, 1, 2, 3\}$), and concentration $c \in [0.3, 0.6]$, the solver enforces at each cell $y^+ = (i + \tfrac{1}{2}) Re_\tau / N$ ($N = 256$):
 $$F(s; y^+, Re_\tau, Wi, c) := s\left(1 + \frac{c}{1 + \tfrac{1}{100} (Wi\, s)^2}\right) + \frac{\ell(y^+)^2 s^2}{1 + \alpha_R \frac{(Wi\, s)^2}{1 + (Wi\, s)^2}} = \tau(y^+),$$
@@ -161,7 +187,7 @@ Write $u = (Wi\, s)^2 \ge 0$ and $w = Wi\, s$.
    Since $\frac{d}{dv}[(1 - v)/(1 + v)^2] = (v - 3)/(1 + v)^3$, the function $g(v) = (1 - v)/(1 + v)^2$ attains its unique global minimum on $[0, \infty)$ at $v = 3$ ($w = 10\sqrt{3}$), with $g(3) = -1/8$.
 3. **Consequence (unique root & shear-banding threshold):** For all $0 \le c < 8$, all $y^+ \in [0, Re_\tau]$, and all $Wi \ge 0$,
    $$\frac{\partial F}{\partial s} \ge 1 - \frac{c}{8} > 0.$$
-   For $c \in [0.3, 0.6]$, $\partial F/\partial s \ge 1 - 0.6/8 = 37/40 = 0.925 > 0$. Since $F(0) = 0 < \tau(y^+) < 1 \le F(1)$ for every $y^+ \in (0, Re_\tau)$, $F(s) = \tau(y^+)$ has a **unique** root $s_*(y^+) \in (0, 1)$, strictly bracketed by `lo = 0, hi = 1`. Conversely, at $\ell = 0$ (near the wall), $F$ loses monotonicity (enabling shear-banding multiplicity) iff $c > 8$.
+   For $c \in [0.3, 0.6]$, $\partial F/\partial s \ge 1 - 0.6/8 = 37/40 = 0.925 > 0$. Since $F(0) = 0 < \tau(y^+) < 1 \le F(1)$ for every $y^+ \in (0, Re_\tau)$, $F(s) = \tau(y^+)$ has a **unique** root $s_*(y^+) \in (0, 1)$, strictly bracketed by `lo = 0, hi = 1`. Conversely, for $\ell = 0$ and $Wi > 0$, $F$ loses monotonicity on $s \in (0, \infty)$ (attaining $\partial_s F = 1 - c/8 < 0$ at $s = 10\sqrt{3}/Wi$, which lies inside the solver bracket $(0, 1)$ when $Wi > 10\sqrt{3} \approx 17.32$) iff $c > 8$. (At $Wi = 0$, $v \equiv 0$, so $\partial_s F = 1 + c + 2\ell^2 s \ge 1 + c > 0$ for all $c \ge 0$.)
 
 ### Theorem 4(b) — Monotonicity in $(c, Wi, y^+)$, unphysical $c$-sign, and bisection error bound
 1. **Strict parameter monotonicity:** For every $y^+ \in (0, Re_\tau)$, $s > 0$, $Wi > 0$, $c > 0$:
@@ -246,12 +272,12 @@ Certified continuum enclosures ($c = 0.45$ representative, plus boundary $c = 0.
 
 ---
 
-## 7. Honest Partial-Result Scope and Remaining Open Question
+## 7. Honest Partial-Result Scope, Contributions to the Open Question, and What Remains Open
 
-This package proves exact obstructions, corrections, asymptotic limits, and quantitative audits across the three leading analytical MDR frameworks cited in `PC-013295` and the full 380.888 MB synthetic HPC campaign:
-1. Benzi et al. (`nlin/0505010`) cannot obtain Virk's slope from a laminarization-edge maximum even on its own outer balance equations (Theorem 1).
-2. Serafini et al. (`arXiv:2503.13168`) achieves proximity to Virk at $Re_\tau = 310$ via a crossover coincidence for fixed $C = \alpha R = 11$, while fixed $\alpha^+$ yields a rigid $-11.78$ wall-unit intercept deficit (Theorem 2).
-3. Bos et al. (`arXiv:2508.15349`) fits Virk with $\lambda \in [0.513, 0.520]$, strictly above its own DNS relaminarization bound $\lambda \ge 0.40$, and predicts power-law divergence from Virk (Theorem 3).
-4. The `PC-13295` HPC closure (`solve.cpp`) has unique roots for $c < 8$, exhibits unphysical anti-monotonicity of drag reduction in $c$, reverts to Newtonian slope at fixed $Wi$ as $Re_\tau \to \infty$, approaches $\sqrt{19}/0.41 \approx 10.6315$ ($-9.13\%$ below Virk) as $Wi \to \infty$, suffers a $-1.323\%$ Newtonian-baseline discretization error at $Re_\tau = 2000, N = 256$, and overstates fixed-$Re_b$ drag reduction by $3.21$–$4.90$ percentage points (Theorems 4 and §6).
+This package proves exact obstructions, repairs, asymptotic limits, and quantitative audits across the three primary analytical frameworks cited in `PC-013295` (contextualized against prior work by Leung 2011) and the full 380.888 MB synthetic HPC campaign, clarifying what existing proposals do and do not establish toward the open physics question:
+1. **Benzi et al. (`nlin/0505010v1`) & Leung (2011):** Building on Leung (2011)'s prior demonstration of the negative edge derivative $-\Delta^2(\alpha_0)$, constant-$\kappa_c$ overshoot ($\alpha_m \approx 0.08318$ vs $1/12$), cubic $\kappa_c = a^3/(\Delta^3 b)$ restoration, and finite-$y^+/R^+$ / fixed-concentration analyses, Theorem 1 repairs the Appendix A uniqueness step on $[0, 1)$ using $f(0) = 1$, gives sharp regularity and endpoint-dominance hypotheses (with counterexamples) for the edge derivative and interior attainment, computes the explicit factor-of-64 $O(\varepsilon^2)$ coefficient, and provides certified interval enclosures — ruling out a laminarization-edge derivation of Virk's slope on Eqs. (17)–(18).
+2. **Serafini et al. (`arXiv:2503.13168v1`):** Theorem 2 shows that the linear effective-viscosity ansatz achieves proximity to Virk at $Re_\tau = 310$ via a finite-$Re_\tau$ crossover coincidence for fixed outer slope $C = \alpha R = 11$ (the upper of two positive roots, unique on $[200, 400]$; the lower lies near $23.72$), while fixed inner slope $1/\alpha^+ = 11.7$ locks the overlap intercept $-11.777$ wall units below Virk; it also audits Eqs. (10)–(13) of the **arXiv v1 preprint**.
+3. **Bos et al. (`arXiv:2508.15349v1`):** Theorem 3 verifies Eqs. (13) and (16) and quantifies a gap of at least $0.113011$ ($+28.25\%$) between the pipe-flow MDR fits ($\lambda \in [0.513011, 0.519616]$ and $[0.516320, 0.518519]$, both above the upper scan limit $0.50$ and in a different geometry) and the tested channel-DNS relaminarization onset $\lambda = 0.40$ at $R_\tau = 395$, while proving asymptotic $\Theta((y^+)^\Gamma)$ divergence from Virk. Together, Theorems 1–3 show that none of the three cited reduced theories derives Virk's asymptote uniformly across $Re_\tau$ without empirical fitting or untested extrapolation.
+4. **Artificial `solve.cpp` benchmark closure & HPC audit (Theorem 4 and §6):** Distinct from the viscoelastic-fluid theories above, `solve.cpp` is an **artificial algebraic closure** (fixed suppression coefficient $18$, no polymer conformation/evolution equation, no elastic feedback). Its exact analysis (unique root for $c < 8$, monotonicity loss at $\ell = 0, Wi > 0$ iff $c > 8$, unphysical anti-monotonicity in $c$, fixed-$Wi$ Newtonian reversion, $Wi \to \infty$ slope $\sqrt{19}/0.41 \approx 10.6315$) and forensic audit (CRN 1D collapse, $-1.3233\%$ $N = 256$ Newtonian-baseline error at $Re_\tau = 2000$, and $3.210$–$4.896$ pp fixed-$Re_\tau$ vs fixed-$Re_b$ bias) are **not** predictions for viscoelastic fluids; they establish that the `PC-13295` HPC dataset cannot be used as physical evidence for Virk's MDR magnitude.
 
-**What remains open:** As emphasized in `arXiv:1912.11524`, a complete solution to `PC-013295` must simultaneously derive from the coupled viscoelastic Navier–Stokes equations (without empirical plateau fits) MDR's existence (self-sustaining mechanism at high $Re_\tau$), universality (independence of polymer species, concentration, and geometry), and quantitative magnitude (both velocity profile shape and wall friction across arbitrary $Re_\tau$).
+**What remains open:** As emphasized in `arXiv:1912.11524`, a complete solution to `PC-13295` must simultaneously derive from the coupled viscoelastic Navier–Stokes equations (without empirical plateau fits) MDR's existence (self-sustaining mechanism at high $Re_\tau$), universality (independence of polymer species, concentration, and geometry), and quantitative magnitude (both velocity profile shape and wall friction across arbitrary $Re_\tau$).

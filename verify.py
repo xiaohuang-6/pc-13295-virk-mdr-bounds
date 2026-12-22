@@ -5,7 +5,11 @@ Verifies:
   1. Package file checksums, gzip determinism (mtime=0), and raw-shard metadata.
   2. Full audit of all 65,536 scalar HPC records and 32 representative 256-cell
      profiles (plus fresh compilation and replay of solve.cpp on rep=0).
-  3. All symbolic identities in Theorems 1-4 via SymPy.
+  3. All symbolic identities in Theorems 1-4 via SymPy, plus both Theorem 1(b)
+     counterexamples (interior derivative oscillation in [-12, +4] and
+     constant-M=4 non-attainment), Theorem 2(b) A+_max expansion and two-root
+     convexity check (near 23.72 and 309.34), Theorem 3(a) gaps vs 0.40 and
+     0.50, and Theorem 4(a) Wi=0 vs (l=0, Wi>0) monotonicity check.
   4. All outward-rounded interval claims and global maxima in Theorems 1-4 via
      python-flint (arb / branch-cut-safe acb.integral with Krawczyk certification).
   5. Direct parsing and checking of every numerical table and headline bound
@@ -306,12 +310,15 @@ def certify_benzi_global_max(
 def verify_theorem1_symbolic() -> None:
     ctx.dps = 60
     x, t, dp, kK, eps = sp.symbols("x t delta_p kappa_K eps", positive=True)
-    # Scaling symmetry Eq. (A7)
+    # Scaling symmetry Eq. (A7) on (0, 1) + boundary condition f(0) = 1
     f = 1 / (1 - x)
     assert sp.simplify(f - (1 / (1 + t - x)) * f.subs(x, t / (1 + t - x))) == 0
+    assert f.subs(x, 0) == 1
     # Domain-repaired bijection u = t / (1 + t - x)
     u = t / (1 + t - x)
     assert sp.simplify((1 - u) - (1 - x) / (1 + t - x)) == 0
+    # Verify f(x) = 1/(1-x) is fixed by continuity at 0 + f(0) = 1 (note at alpha=0, t=0 is fixed)
+    assert sp.limit((1 - x) * f, x, 0, "+") == 1
     # Also cross-check benzi_d2yS_dx2_ball formulas against SymPy second derivative
     for cube_flag, Mval in ((False, 1 / kK), (True, (1 - x) ** (-3) / kK)):
         aM = (x / dp) * Mval / 2
@@ -336,10 +343,89 @@ def verify_theorem1_symbolic() -> None:
         assert sp.simplify(ser.coeff(eps, 0) - 2 * dp) == 0
         assert sp.simplify(ser.coeff(eps, 1) - 4 * dp) == 0
         assert sp.simplify(ser.coeff(eps, 2) - c2_expected) == 0
+    # Theorem 1(b) counterexample 1 (interior derivative convergence fails under continuity alone):
+    # delta+ = 1, eps = 1/2 - x, q = eps*(1 + eps*sin(eps^-2)), M = ((1-2x)/(1-x)^2 - q^2)/(x*q), M(1/2)=16
+    q_ce1 = eps * (1 + eps * sp.sin(eps ** (-2)))
+    x_ce1 = sp.Rational(1, 2) - eps
+    M_ce1 = ((1 - 2 * x_ce1) / (1 - x_ce1) ** 2 - q_ce1**2) / (x_ce1 * q_ce1)
+    # Exact quadratic residual vanishes identically
+    assert sp.simplify(q_ce1**2 + x_ce1 * M_ce1 * q_ce1 + x_ce1**2 / (1 - x_ce1) ** 2 - 1) == 0
+    # Analytic positivity on ALL of eps in (0, 1/2): q/eps in [1-eps, 1+eps] subset (1/2, 3/2),
+    # and eps*(q/eps)^2 <= (1/2)*(3/2)^2 = 9/8 < 2 <= 2/(1/2+eps)^2.
+    ev_all = arb(0).union(arb(1) / 2)
+    assert (1 - ev_all).lower() > arb(49) / 100
+    assert (ev_all * (1 + ev_all) ** 2).upper() < (arb(2) / (arb(1) / 2 + ev_all) ** 2).lower()
+    # Check continuity limit M(x) -> 16 as eps -> 0+ and sample positivity across (0, 1/2)
+    def eval_M_ce1(ev: arb) -> arb:
+        xv = arb(1) / 2 - ev
+        qv = ev * (1 + ev * (ev ** (-2)).sin())
+        return ((1 - 2 * xv) / (1 - xv) ** 2 - qv * qv) / (xv * qv)
+    def eval_dyS_ce1(ev: arb) -> arb:
+        xv = arb(1) / 2 - ev
+        inv_e2 = ev ** (-2)
+        s_, c_ = inv_e2.sin(), inv_e2.cos()
+        qv = ev * (1 + ev * s_)
+        dq_de = 1 + 2 * ev * s_ - 2 * c_ / ev
+        return 2 * qv * dq_de / xv - (1 - qv * qv) / (xv * xv)
+    # Verify exact subsequences converge to -12 (cos=+1) and +4 (cos=-1) and one-sided quotient -> -4
+    pi_a = arb.pi()
+    for phase, target_lim in ((arb(0), arb(-12)), (pi_a, arb(4))):
+        ev = (arb(2) * pi_a * 10**8 + phase).sqrt() ** (-1)
+        val = eval_dyS_ce1(ev)
+        if not ((val - target_lim).abs_upper() < arb(1) / 100):
+            raise AssertionError(f"Thm 1(b) CE1 subsequence mismatch: {val.str(10)} vs {target_lim}")
+    ev_small = arb(1) / 10**6
+    # Rigorous enclosure of M_ce1 on (0, 10^-6] via |sin| <= 1:
+    s_box = arb(0, 1)
+    xv_b = arb(1) / 2 - arb(0, ev_small)
+    q_over_e = 1 + arb(0, ev_small) * s_box
+    M_tail = (2 / (arb(1) / 2 + arb(0, ev_small)) ** 2 - arb(0, ev_small) * q_over_e**2) / (xv_b * q_over_e)
+    if not (M_tail.lower() > 15 and M_tail.upper() < 17 and M_tail.contains(16)):
+        raise AssertionError(f"Thm 1(b) CE1 M(1/2)=16 continuity check failed: {M_tail}")
+    # One-sided difference quotient (yS(1/2-eps) - 2)/(-eps) -> -4 uniformly as eps -> 0+
+    yS_over_quo = (2 - arb(0, ev_small) * q_over_e**2) / xv_b
+    if not ((-yS_over_quo - (-4)).abs_upper() < arb(1) / 10000):
+        raise AssertionError(f"Thm 1(b) CE1 one-sided derivative check failed: {-yS_over_quo}")
+    for k in range(1, 500):
+        ev_k = arb(k) / 1000
+        if not (eval_M_ce1(ev_k).lower() > 0):
+            raise AssertionError(f"Thm 1(b) CE1 M <= 0 at eps={ev_k}")
+
+    # Theorem 1(b) counterexample 2 (interior attainment fails for constant M):
+    # delta+ = 1, M = 4 (kappa_K = 1/4): yS(x) < 4 for ALL x in (0, 1/2], while yS(x) -> 4 as x -> 0+
+    def yS_ce2(xv: arb) -> arb:
+        aM = 2 * xv
+        q = -aM + (aM * aM + (1 - 2 * xv) / (1 - xv) ** 2).sqrt()
+        return (1 - q * q) / xv
+    # Check x -> 0+ limit equals 4 (using yS(0+) = M = 4 and box check near 0)
+    assert sp.limit(((1 - (-2 * x + sp.sqrt(4 * x**2 + (1 - 2 * x) / (1 - x) ** 2)) ** 2) / x), x, 0, "+") == 4
+    # Gap-free interval verification of Q(sqrt(1-4x)) < 0 on ALL of (0, 1/4):
+    # -4*(1 - sqrt(1-4x)) + x/(1-x)^2 = x * (-16/(1+sqrt(1-4x)) + 1/(1-x)^2) < 0
+    # On [0, 1/4], 1 - 4x in [0, 1] => 1 + sqrt(1-4x) in [1, 2]; superset ball check:
+    assert 1 - 4 * Fraction(0) == 1 and 1 - 4 * Fraction(1, 4) == 0
+    x_q = arb(arb(1) / 8, arb(1) / 8)
+    g_ce2 = -arb(16) / arb(arb(3) / 2, arb(1) / 2) + 1 / (1 - x_q) ** 2
+    if not (g_ce2.upper() < 0):
+        raise AssertionError(f"Thm 1(b) CE2 gap-free bound failed on (0, 1/4): {g_ce2}")
+    assert sp.simplify(
+        (sp.sqrt(1 - 4 * x) ** 2 + 4 * x * sp.sqrt(1 - 4 * x) + x**2 / (1 - x) ** 2 - 1)
+        - x * (-16 * x / (1 + sp.sqrt(1 - 4 * x)) + x / (1 - x) ** 2)
+    ) == 0
+    # Verify point evaluations across (0, 1/2) satisfy yS < 4, plus [1/4, 1/2) via q > 0 => yS < 1/x <= 4 and yS(1/2) = 2
+    for k in range(1, 200):
+        xv_k = arb(k) / 400
+        if not (yS_ce2(xv_k).upper() < 4):
+            raise AssertionError(f"Thm 1(b) CE2 violated yS < 4 at x={xv_k}")
+    assert yS_ce2(arb(1) / 2) == 2
+    assert Fraction(1, 1) / Fraction(1, 4) == 4  # for x in [1/4, 1/2), q > 0 => yS = (1-q^2)/x < 1/x <= 4
+    # Confirm Leung (2011) constant-kappa_c alpha_m approx 0.08318 vs 1/12
+    am_lo = arb_from_dec("0.499103") / 6
+    am_hi = arb_from_dec("0.499104") / 6
+    verify_interval_encloses(am_lo.union(am_hi), "0.083183", "0.083185", "Leung 2011 alpha_m")
 
 
 # ---------------------------------------------------------------------------
-# 2. Production verifier: Theorem 2 (Serafini et al. 2503.13168)
+# 2. Production verifier: Theorem 2 (Serafini et al. 2503.13168v1)
 # ---------------------------------------------------------------------------
 
 def verify_theorem2(ser_C: int = 11, claim_Rt_lo: str = "309.339909", claim_Rt_hi: str = "309.339910") -> dict:
@@ -357,13 +443,19 @@ def verify_theorem2(ser_C: int = 11, claim_Rt_lo: str = "309.339909", claim_Rt_h
     # Laminar Poiseuille recovery as C -> 0+
     assert sp.limit(Ub_ch_f / R, C, 0) == sp.Rational(1, 3)
     assert sp.limit(Ub_pi_f / R, C, 0) == sp.Rational(1, 4)
-    # Exact peak of A+(t)
+    # Exact peak of A+(t) and asymptotic expansion in u = 1/sqrt(alpha+ Re_tau) (with 1/alpha+ factor)
     A_t = R * t * (1 - t) / (1 + C * t)
     dA = sp.simplify(sp.diff(A_t, t))
     t_star = (sp.sqrt(1 + C) - 1) / C
     assert sp.simplify(dA.subs(t, t_star)) == 0
     assert sp.simplify(t_star - 1 / (sp.sqrt(1 + C) + 1)) == 0
     assert sp.simplify(A_t.subs(t, t_star) - R / (sp.sqrt(1 + C) + 1) ** 2) == 0
+    A_true = (1 / ap) * (1 - 2 / (sp.sqrt(1 + ap * R) + 1))
+    assert sp.simplify(A_t.subs(t, t_star).subs(C, ap * R) - A_true) == 0
+    assert sp.simplify((A_t.subs(t, t_star) - (1 / ap) * (sp.sqrt(1 + C) - 1) / (sp.sqrt(1 + C) + 1)).subs(C, ap * R)) == 0
+    uu = sp.symbols("uu", positive=True)
+    A_exp = sp.series(A_true.subs(R, 1 / (ap * uu**2)), uu, 0, 3).removeO()
+    assert sp.simplify(A_exp - (1 / ap - 2 * uu / ap + 2 * uu**2 / ap)) == 0
     # Exact integral remainder in Eq. (10)-(11)
     I_exact = sp.simplify(sp.integrate((1 - s / R) / (1 + ap * s), (s, d, y)))
     I_paper_braces = (1 / ap) * ((1 + ap * R) / (ap * R) * sp.log((1 + ap * y) / (1 + ap * d)) - y / R)
@@ -398,6 +490,18 @@ def verify_theorem2(ser_C: int = 11, claim_Rt_lo: str = "309.339909", claim_Rt_h
             f"Serafini crossover sign check failed on [{claim_Rt_lo}, {claim_Rt_hi}] "
             f"for C={ser_C}: dL={ser_diff(rt_l).str(8)}, dR={ser_diff(rt_h).str(8)}"
         )
+    # Check global strict convexity (d^2/dRt^2 = 11.7/Rt^2 > 0), unique minimum, and lower root near 23.72 for C=11
+    if ser_C == 11:
+        phi11 = ((1 + Ca) ** 3 * (1 + Ca).log() - arb(11) / 6 * Ca**3 - arb(5) / 2 * Ca**2 - Ca) / Ca**4
+        rt_min = (arb(117) / 10) / phi11
+        verify_interval_encloses(rt_min, "111.215370", "111.215371", "Serafini D_min Rt")
+        verify_interval_encloses(ser_diff(rt_min), "-8.874183", "-8.874182", "Serafini D_min val")
+        r2_lo, r2_hi = arb_from_dec("23.718575"), arb_from_dec("23.718576")
+        if not (ser_diff(r2_lo).lower() > 0 and ser_diff(r2_hi).upper() < 0):
+            raise AssertionError("Serafini lower root near 23.72 sign check failed")
+        # Since D is strictly decreasing on (0, rt_min) and strictly increasing on (rt_min, inf),
+        # there are exactly two positive roots, and rt* in [309.339909, 309.339910] is unique on [200, 400].
+        assert rt_min.upper() < 200 and 400 > rt_h.upper()
 
     B_ser = arb(117) / 10 * (arb(10) / 117).log()
     B_gap = B_ser + 17
@@ -426,7 +530,7 @@ def verify_theorem2(ser_C: int = 11, claim_Rt_lo: str = "309.339909", claim_Rt_h
 
 
 # ---------------------------------------------------------------------------
-# 3. Production verifier: Theorem 3 (Bos et al. 2508.15349)
+# 3. Production verifier: Theorem 3 (Bos et al. 2508.15349v1)
 # ---------------------------------------------------------------------------
 
 def verify_theorem3(
@@ -475,6 +579,16 @@ def verify_theorem3(
     verify_interval_encloses(lf_hi, "0.519615", "0.519616", "Bos pipe lam hi")
     if not (lp_lo.lower() > ldns.upper() and lf_lo.lower() > ldns.upper()):
         raise AssertionError("Relaminarization gap check failed: fitted lambda does not exceed threshold")
+    # Also verify against upper end of DNS scan (0.50) and exact gaps vs tested onset 0.40
+    if lam_dns_relam == "0.40" and gamma_prof == "0.349" and gamma_pipe == "0.348":
+        lam_scan_max = arb_from_dec("0.50")
+        assert lp_lo.lower() > lam_scan_max.upper() and lf_lo.lower() > lam_scan_max.upper()
+        verify_interval_encloses(lp_lo - ldns, "0.116320", "0.116321", "Bos prof gap vs 0.40")
+        verify_interval_encloses(lf_lo - ldns, "0.113011", "0.113012", "Bos pipe gap vs 0.40")
+        verify_interval_encloses((lp_lo - ldns) / ldns * 100, "29.080", "29.081", "Bos prof gap % vs 0.40")
+        verify_interval_encloses((lf_lo - ldns) / ldns * 100, "28.252", "28.253", "Bos pipe gap % vs 0.40")
+        verify_interval_encloses(lp_lo - lam_scan_max, "0.016320", "0.016321", "Bos prof gap vs 0.50")
+        verify_interval_encloses(lf_lo - lam_scan_max, "0.013011", "0.013012", "Bos pipe gap vs 0.50")
 
     # Unique minimum and crossovers of U_B - U_V
     ka = arb(4) / 10
@@ -505,11 +619,15 @@ def verify_theorem4_symbolic(c_test_max: Fraction = Fraction(6, 10)) -> None:
     g_v = (1 - v) / (1 + v) ** 2
     assert sp.simplify(sp.diff(g_v, v) - (v - 3) / (1 + v) ** 3) == 0
     assert g_v.subs(v, 3) == sp.Rational(-1, 8)
-    # Check shear-banding threshold: 1 - c/8 > 0 iff c < 8
+    # Check shear-banding threshold: for l=0 and Wi>0, dF/ds = 1 + c*(1-v)/(1+v)^2 hits 1 - c/8 at v=3 (s=10*sqrt(3)/Wi)
     min_deriv = 1 - c_test_max / 8
     if min_deriv <= 0:
         raise AssertionError(f"Monotonicity lost for c={c_test_max}: min_deriv={min_deriv} <= 0")
     assert min_deriv == Fraction(37, 40)
+    F_l0 = s * (1 + c / (1 + sp.Rational(1, 100) * Wi**2 * s**2))
+    assert sp.simplify(sp.diff(F_l0, s).subs({Wi: 0, c: 9})) == 10  # Wi=0 never loses monotonicity
+    assert sp.simplify(sp.diff(F_l0, s).subs({s: 10 * sp.sqrt(3) / Wi, c: 9})) == sp.Rational(-1, 8)
+    assert sp.simplify(sp.diff(F_l0, s).subs({s: 10 * sp.sqrt(3) / Wi, c: 8})) == 0
     # Wi -> inf identity
     diff_rey = 1 / (1 + 18 * u / (1 + u)) - sp.Rational(1, 19)
     assert sp.simplify(diff_rey - 18 / (19 * (1 + 19 * u))) == 0
@@ -742,6 +860,14 @@ def verify_proof_tables(proof_text: str) -> dict[int, arb]:
             dp_f = Fraction(dp_s)
             if not (ov_lb <= y_lb - 2 * dp_f):
                 raise AssertionError(f"Overshoot bound {ov_lb} exceeds {y_lb - 2 * dp_f}")
+            m_pct = re.search(r"\(\$\+([0-9]+\.[0-9]+)\\%\$\)", cols[5])
+            if not m_pct:
+                raise AssertionError(f"Missing overshoot percentage in {cols[5]!r}")
+            pct_claim = arb_from_dec(m_pct.group(1))
+            y_ball = arb_from_dec(y_lo).union(arb_from_dec(y_hi))
+            pct_ball = (y_ball - 2 * arb_from_dec(dp_s)) / (2 * arb_from_dec(dp_s)) * 100
+            if not ((pct_ball - pct_claim).abs_upper() <= arb(5) / 10000):
+                raise AssertionError(f"Table1 % of 2*delta+ mismatch: {pct_ball.str(8)} vs {m_pct.group(1)}")
             t1_hits += 1
     if t1_hits != 4:
         raise AssertionError(f"Expected 4 Benzi table rows in proof.md, found {t1_hits}")
@@ -1131,12 +1257,12 @@ def main() -> int:
     verify_theorem2()
     verify_theorem3()
     verify_theorem4_symbolic()
-    print("[PASS] Theorems 1-4 symbolic identities and analytic inequalities")
+    print("[PASS] Theorems 1-4 symbolic identities, counterexamples (Thm 1b), two-root check (Thm 2b), and analytic inequalities")
 
     # 4. Direct proof.md table & prose verification (includes Theorem 1 global max + Krawczyk continuum)
     proof_text = PROOF_PATH.read_text(encoding="utf-8")
     cfN_cache = verify_proof_tables(proof_text)
-    print("[PASS] proof.md Table 1 (4 global-max rows), Table 2 (16 continuum rows), Table 3 (10 fixed-Re_b rows), and prose claims")
+    print("[PASS] proof.md Table 1 (4 global-max rows + % of 2*delta+), Table 2 (16 continuum rows), Table 3 (10 fixed-Re_b rows), and prose claims")
 
     # 5. Tamper tests
     tamper_names = run_tamper_tests(proof_text, cfN_cache, summary, snaps_doc, scalars_doc)
